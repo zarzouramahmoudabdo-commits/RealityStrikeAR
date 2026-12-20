@@ -30,3 +30,14 @@ Progression, SaveSystem, Settings, Editor
   (bundle id, ARM64, IL2CPP, min API 24, target API 35, portrait, internet, GLES3).
 - Not yet compiled. Arabic text shaping for TextMeshPro is pending (UI group).
 - The XR Plug-in Management / ARCore loader is configured in a later group with the scene builder.
+
+## Group 3 - Weapons and combat
+- Combat: DamageInfo, IDamageable, Health (health + timed shield), ShieldAbility (cooldown).
+- Weapons: WeaponData (ScriptableObject), WeaponLibrary (4 built-in defaults, optional
+  overrides in Resources/Weapons), WeaponController (raycast, fire rate, ammo, reload),
+  LaserEffects (pooled LineRenderer beams and hit sparks).
+- Damage is applied locally only when applyDamageLocally is true (offline modes).
+  In multiplayer the server will compute damage from WeaponData; client values are never trusted.
+- Lasers use the built-in Sprites/Default shader. If it is stripped in a build, add it to
+  Always Included Shaders.
+- Not yet compiled. Weapon sounds, shield visuals and the HUD come with the UI group.
