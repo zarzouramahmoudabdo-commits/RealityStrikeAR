@@ -71,18 +71,13 @@ namespace RealityStrike.EditorTools
             {
                 Directory.CreateDirectory("Assets/Scenes");
 
-                Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+                Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 GameObject root = new GameObject("GameRoot");
                 SceneManager.MoveGameObjectToScene(root, scene);
                 root.AddComponent<GameManager>();
                 root.AddComponent<GameApp>();
 
                 bool saved = EditorSceneManager.SaveScene(scene, ScenePath);
-                if (SceneManager.sceneCount > 1)
-                {
-                    EditorSceneManager.CloseScene(scene, true);
-                }
-
                 if (!saved)
                 {
                     Debug.LogError("[RealityStrike] Could not save " + ScenePath);
