@@ -22,3 +22,11 @@ Progression, SaveSystem, Settings, Editor
 - In-game updater: APK cannot be installed silently on Android; the game
   downloads and verifies the APK, then hands off to the system installer.
 - Update metadata must be hosted publicly (the code repo is private).
+
+## Group 2 - Core, settings, localization, Android setup
+- Core: GameEnums, GameEvents (static event hub), GameManager, GameObjectPool, Haptics.
+- Settings: GameSettings (ScriptableObject), UserSettings (PlayerPrefs), Localization (EN/AR table).
+- Editor: AndroidProjectSetup applies Android settings on project load
+  (bundle id, ARM64, IL2CPP, min API 24, target API 35, portrait, internet, GLES3).
+- Not yet compiled. Arabic text shaping for TextMeshPro is pending (UI group).
+- The XR Plug-in Management / ARCore loader is configured in a later group with the scene builder.
