@@ -73,3 +73,15 @@ Progression, SaveSystem, Settings, Editor
 - The UI uses the legacy UnityEngine.UI.Text, not TextMeshPro, to avoid manual TMP resource import.
 - Arabic uses an installed OS font. If boxes appear on a device, an Arabic font file must be added.
 - Screens, HUD and the scene builder come in group 6b. Not yet compiled.
+
+## Group 6b - Interface screens
+- UiScreen (base), UiRoot (canvas + screen switching), UiStyle.
+- Screens: Splash, MainMenu (level + XP bar), ModeSelect, WeaponSelect (weapon stats + beam colour
+  cosmetics), Settings (language, volumes, vibration, quality), ArSetup (permission / ARCore result),
+  Placement, Hud (score, time, wave, health, ammo, crosshair, fire/reload/shield/pause, damage flash,
+  toasts), Pause, GameOver (score, XP, level-up, achievements).
+- All screens are built in code; the HUD is transparent so the camera image stays visible.
+- Localization keys for these screens were added to Localization.cs.
+- Not yet present: multiplayer host/join/scoreboard screens and the "Update Game" button
+  (added with their own groups). The screens are not connected to game flow until group 6c (GameApp).
+- Not yet compiled.
