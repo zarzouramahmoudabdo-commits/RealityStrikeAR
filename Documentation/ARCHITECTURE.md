@@ -85,3 +85,15 @@ Progression, SaveSystem, Settings, Editor
 - Not yet present: multiplayer host/join/scoreboard screens and the "Update Game" button
   (added with their own groups). The screens are not connected to game flow until group 6c (GameApp).
 - Not yet compiled.
+
+## Group 6c - AR rig, game flow, scene bootstrap
+- ArRig builds ARSession, ARInputManager, XR Origin, AR camera (ARCameraManager, ARCameraBackground,
+  Input System TrackedPoseDriver, AudioListener), ARPlaneManager (horizontal), ARRaycastManager,
+  plane mesh visualisation, ArSupportChecker and ArPlacementController. The session starts disabled.
+- GameApp (Core) builds UI, rig, LocalPlayer and both mode controllers, then connects the screens
+  to GameManager flow states (Menu, Setup, Placement, Playing, Paused, GameOver). Android back = Escape.
+- Editor/ProjectBootstrap creates Assets/Scenes/Main.unity (GameManager + GameApp), adds it to the build
+  settings and enables the ARCore loader (XR Plug-in Management, Android). It runs on project load and
+  can be set as the Cloud Build pre-export method: RealityStrike.EditorTools.ProjectBootstrap.PrepareForBuild
+- Not yet compiled. AR has not been tested on a physical ARCore device.
+- Still missing: multiplayer screens, in-game update system, beam colour applied to weapons.
