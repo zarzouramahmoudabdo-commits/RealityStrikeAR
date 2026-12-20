@@ -41,3 +41,14 @@ Progression, SaveSystem, Settings, Editor
 - Lasers use the built-in Sprites/Default shader. If it is stripped in a build, add it to
   Always Included Shaders.
 - Not yet compiled. Weapon sounds, shield visuals and the HUD come with the UI group.
+
+## Group 4 - AR and practice mode
+- AR: ArSupportChecker (camera permission + ARCore availability/install), ArPlacementController
+  (horizontal plane raycast from screen centre, indicator, tap or button to place), ArenaRoot (ring + helpers).
+- AI: TrainingTarget (health, flash, bobbing), TargetSpawner (primitive-based, recycled targets).
+- Players: LocalPlayer (Health + WeaponController + ShieldAbility on the AR camera).
+- Core: PracticeModeController (timer, score, hit count, restart, respawn on destroy).
+- No scene exists yet. The scene builder (a later group) creates ARSession, XR Origin, AR Camera,
+  ARCameraManager, ARCameraBackground, ARPlaneManager, ARRaycastManager and wires these scripts together.
+- AR is NOT verified: it can only be tested on a physical ARCore device.
+- Not yet compiled.
