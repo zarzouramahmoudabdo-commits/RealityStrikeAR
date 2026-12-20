@@ -2,6 +2,7 @@ using UnityEngine;
 using RealityStrike.AI;
 using RealityStrike.AR;
 using RealityStrike.Combat;
+using RealityStrike.Progression;
 
 namespace RealityStrike.Core
 {
@@ -146,6 +147,8 @@ namespace RealityStrike.Core
                 {
                     spawner.ClearAll();
                 }
+
+                ProgressionManager.RecordMatch(new MatchSummary(GameMode.ArPractice, score, hits, 0, duration));
 
                 GameManager manager = GameManager.Instance;
                 if (manager != null)

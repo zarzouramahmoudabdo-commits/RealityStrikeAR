@@ -52,3 +52,14 @@ Progression, SaveSystem, Settings, Editor
   ARCameraManager, ARCameraBackground, ARPlaneManager, ARRaycastManager and wires these scripts together.
 - AR is NOT verified: it can only be tested on a physical ARCore device.
 - Not yet compiled.
+
+## Group 5 - Solo survival, save system, progression
+- AI: DroneEnemy (chase, circle, red wind-up then laser; stats scale with difficulty), DroneSpawner.
+- Core: SurvivalModeController (waves, difficulty growth, score, survival time, game over on player death).
+  In survival, GameEvents.TimeRemainingChanged carries ELAPSED seconds (count-up).
+- SaveSystem: SaveData, ISaveStore, LocalFileSaveStore (JSON, atomic write, corrupt-file backup), SaveService.
+  A cloud account backend can implement ISaveStore later; it does not exist yet.
+- Progression: LevelCurve, MatchSummary/MatchRewards, AchievementCatalog, CosmeticCatalog,
+  ProgressionManager (XP, level, stats, achievements, cosmetic unlocks).
+- Cosmetics unlock by level; applying them to weapons comes with the weapon selection UI.
+- Difficulty/balance values are untested. Not yet compiled.
