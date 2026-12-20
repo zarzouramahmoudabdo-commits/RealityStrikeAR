@@ -63,3 +63,13 @@ Progression, SaveSystem, Settings, Editor
   ProgressionManager (XP, level, stats, achievements, cosmetic unlocks).
 - Cosmetics unlock by level; applying them to weapons comes with the weapon selection UI.
 - Difficulty/balance values are untested. Not yet compiled.
+
+## Group 6a - Audio and UI foundation
+- Audio: ProceduralAudio (all effects and a looping ambience generated in code, no audio files),
+  AudioService (8 pooled voices, volumes follow UserSettings, created on first use).
+- UI: ArabicShaper (joined letter forms + RTL reordering, diacritics removed), UiTheme, UiFonts,
+  LocalizedLabel, SafeAreaFitter, UiBar, UiFactory (canvas, layouts, label, button, slider, toggle, bar,
+  EventSystem with the Input System UI module).
+- The UI uses the legacy UnityEngine.UI.Text, not TextMeshPro, to avoid manual TMP resource import.
+- Arabic uses an installed OS font. If boxes appear on a device, an Arabic font file must be added.
+- Screens, HUD and the scene builder come in group 6b. Not yet compiled.
